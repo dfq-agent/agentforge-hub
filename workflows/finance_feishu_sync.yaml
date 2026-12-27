@@ -1,0 +1,38 @@
+name: finance_feishu_sync
+version: "1.0.0"
+domain: finance
+description: "财务数字化 AI Agent 工作流：PII 脱敏网关 -> 规则知识库检索 -> 报销台账聚合统计 -> 飞书合规审批卡片"
+max_steps: 10
+nodes:
+  - id: guard
+    kind: pii_guard
+    name: "财务敏感字段脱敏与越权拦截"
+    depends_on: []
+    config:
+      block_on_injection: true
+  - id: rag
+    kind: rag_lookup
+    name: "报销与对账制度 RAG 精准检索"
+    depends_on: [guard]
+    config:
+      top_k: 3
+      domain: finance
+  - id: aggregate
+    kind: sql_aggregate
+    name: "按部门聚合报销金额与单据数"
+    depends_on: [guard]
+    config:
+      group_by: department
+      sum_field: amount
+  - id: gate
+    kind: eval_gate
+    name: "依据命中质量门禁校验"
+    depends_on: [rag]
+    config:
+      min_hits: 1
+  - id: notify
+    kind: feishu_notify
+    name: "飞书脱敏审批卡片推送"
+    depends_on: [aggregate, gate]
+    config:
+      title: "财务 AI Agent 自动化核验与汇总通知"

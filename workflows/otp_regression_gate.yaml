@@ -1,0 +1,31 @@
+name: otp_regression_gate
+version: "1.0.0"
+domain: testing
+description: "OTF-OTP 风格测试平台回归门禁工作流：检索测试规范 -> 回归门禁检查 -> 飞书告警汇总"
+max_steps: 8
+nodes:
+  - id: guard
+    kind: pii_guard
+    name: "日志敏感凭证脱敏"
+    depends_on: []
+    config:
+      block_on_injection: true
+  - id: rag
+    kind: rag_lookup
+    name: "测试门禁规范检索"
+    depends_on: [guard]
+    config:
+      top_k: 2
+      domain: testing
+  - id: gate
+    kind: eval_gate
+    name: "回归门禁核验"
+    depends_on: [rag]
+    config:
+      min_hits: 1
+  - id: notify
+    kind: feishu_notify
+    name: "回归测试门禁通知"
+    depends_on: [gate]
+    config:
+      title: "OTF-OTP 回归门禁状态报告"

@@ -1,0 +1,57 @@
+{
+  "rag": {
+    "vector": {
+      "corpus_docs": 420,
+      "queries": 60,
+      "recall_at_1": 0.9667,
+      "recall_at_3": 0.9833,
+      "recall_at_5": 0.9833,
+      "mrr": 0.975,
+      "p95_ms": 3.189
+    },
+    "bm25": {
+      "corpus_docs": 420,
+      "queries": 60,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "p95_ms": 3.273
+    },
+    "hybrid": {
+      "corpus_docs": 420,
+      "queries": 60,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "p95_ms": 3.156
+    }
+  },
+  "clustering": {
+    "total_cases": 240,
+    "known_topic_cases": 230,
+    "edge_cases": 10,
+    "clusters_formed": 6,
+    "known_topic_accuracy": 1.0,
+    "edge_isolation_rate": 1.0,
+    "runtime_ms": 30.16
+  },
+  "api_cache": {
+    "corpus_docs": 420,
+    "requests_per_phase": 60,
+    "cold_p50_ms": 5.284,
+    "cold_p95_ms": 7.962,
+    "warm_p50_ms": 0.862,
+    "warm_p95_ms": 1.459,
+    "p95_latency_reduction_pct": 81.7
+  },
+  "guardrail_resilience": {
+    "injection_samples": 25,
+    "injection_recall": 1.0,
+    "false_positive_rate": 0.0,
+    "pii_full_redaction_rate": 1.0,
+    "transient_retry_recovery_rate": 1.0,
+    "loop_circuit_breaker_rate": 1.0
+  }
+}

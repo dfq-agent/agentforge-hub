@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentforge-hub"
+version = "1.0.0"
+description = "Enterprise Multi-Agent Workflow Orchestration, Hybrid RAG Evaluation & System Integration Platform"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Pei Luda", email = "2263464274@qq.com" }]
+dependencies = [
+    "fastapi>=0.109.0",
+    "uvicorn>=0.27.0",
+    "pydantic>=2.5.0",
+    "pyyaml>=6.0",
+    "httpx>=0.26.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=5.0.0"]
+dev = ["pytest>=7.4.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

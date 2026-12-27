@@ -1,0 +1,36 @@
+name: apa_case_triage
+version: "1.0.0"
+domain: apa
+description: "APA / 研发问题自动聚类、Hybrid RAG 规约检索与周报汇总飞书推送工作流（兼容 Coze/Dify DAG 结构）"
+max_steps: 10
+nodes:
+  - id: guard
+    kind: pii_guard
+    name: "输入脱敏与提示注入检测"
+    depends_on: []
+    config:
+      block_on_injection: true
+  - id: cluster
+    kind: case_cluster
+    name: "多维问题日志自动聚类与周报生成"
+    depends_on: [guard]
+    config: {}
+  - id: rag
+    kind: rag_lookup
+    name: "APA 验收规范 Hybrid RAG 检索"
+    depends_on: [guard]
+    config:
+      top_k: 3
+      domain: apa
+  - id: summarize
+    kind: prompt_transform
+    name: "汇总高优归因与规约依据"
+    depends_on: [cluster, rag]
+    config:
+      template: "本次聚类共归类 {cluster_count} 类问题；关联规约依据：{citations}；原始查询：{query}"
+  - id: notify
+    kind: feishu_notify
+    name: "飞书周报卡片合规推送"
+    depends_on: [summarize]
+    config:
+      title: "APA 问题自动聚类与周报汇总"
